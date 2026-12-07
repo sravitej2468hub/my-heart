@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Poojita — Written in the Stars</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Great Vibes (Script), & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        velvet: {
+                            950: '#16070d',
+                            900: '#240b15',
+                            800: '#381121',
+                            700: '#521830',
+                        },
+                        roseGold: {
+                            50: '#fff8f7',
+                            100: '#ffeceb',
+                            200: '#ffd5d2',
+                            300: '#ffb3ad',
+                            400: '#f5827b',
+                            500: '#e14b5a',
+                            600: '#c82d44',
+                            700: '#a31d33',
+                        },
+                        champagne: {
+                            50: '#fdfbf7',
+                            100: '#f8f2e6',
+                            200: '#eedec2',
+                            300: '#dfc191',
+                            400: '#cfa364',
+                            500: '#b88644',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 6s ease-in-out infinite',
+                        'pulse-gold': 'pulseGold 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGold: {
+                            '0%, 100%': { boxShadow: '0 0 24px rgba(225, 75, 90, 0.45), 0 0 48px rgba(207, 163, 100, 0.25)' },
+                            '50%': { boxShadow: '0 0 38px rgba(225, 75, 90, 0.78), 0 0 70px rgba(207, 163, 100, 0.45)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(26px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Deep Velvet Evening & Rose-Gold Luxury Theme */
+        body {
+            background: radial-gradient(circle at 20% 15%, #381121 0%, #240b15 45%, #16070d 100%);
+            color: #fdfbf7;
+            overflow-x: hidden;
+        }
+
+        /* Interactive Canvas for Bokeh Orbs, Starlight & Rose Petals */
+        #ambient-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Silk Velvet Glassmorphism with Gold-Foil Border */
+        .luxury-glass {
+            background: linear-gradient(145deg, rgba(56, 17, 33, 0.62) 0%, rgba(28, 9, 17, 0.78) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(223, 193, 145, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 236, 235, 0.12);
+        }
+
+        .gold-foil-text {
+            background: linear-gradient(90deg, #eedec2 0%, #cfa364 35%, #fff5e4 50%, #cfa364 65%, #eedec2 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        /* Wax Seal Button Styling */
+        .wax-seal {
+            background: radial-gradient(circle at 32% 30%, #f5827b 0%, #c82d44 55%, #7a1223 100%);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.35), inset 0 -4px 8px rgba(60, 5, 15, 0.6);
+            border: 2px solid rgba(223, 193, 145, 0.45);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.07) rotate(-3deg);
+            box-shadow: 0 16px 40px rgba(225, 75, 90, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+        }
+
+        /* 3D Perspective & Flip Cards for Reasons */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            min-height: 225px;
+            transition: transform 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.is-flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Smooth Gliding "No" Button */
+        #no-btn {
+            transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease;
+            touch-action: manipulation;
+        }
+
+        /* Warm Parchment Soul Letter */
+        .parchment-card {
+            background: linear-gradient(165deg, rgba(253, 251, 247, 0.96) 0%, rgba(248, 242, 230, 0.94) 100%);
+            color: #2c101a;
+            border: 1px solid rgba(207, 163, 100, 0.55);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(223, 193, 145, 0.25);
+        }
+
+        /* Subtle Ambient Candle Glow */
+        .candle-glow {
+            background: radial-gradient(circle, rgba(255, 196, 120, 0.22) 0%, rgba(225, 75, 90, 0.08) 45%, transparent 72%);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-roseGold-500/30 selection:text-champagne-100 relative min-h-screen">
+
+    <!-- Interactive Starlight, Bokeh & Rose Petals Canvas -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Floating Luxury Controls Bar (Music Box Synth + Ambient Toggle) -->
+    <header class="fixed top-4 right-4 z-50 flex items-center gap-2.5">
+        <button id="music-toggle-btn" class="luxury-glass px-3.5 py-2 rounded-full text-champagne-200 hover:text-white flex items-center gap-2 text-xs font-medium tracking-wide transition active:scale-95 cursor-pointer" aria-label="Toggle romantic music box melody">
+            <i id="music-icon" data-lucide="volume-x" class="w-4 h-4 text-champagne-300"></i>
+            <span id="music-label" class="hidden sm:inline">Play Melody</span>
+        </button>
+
+        <button id="toggle-ambient-btn" title="Toggle Starlight & Petals" class="luxury-glass p-2.5 rounded-full text-champagne-200 hover:text-white transition active:scale-95 cursor-pointer" aria-label="Toggle floating petals">
+            <i data-lucide="sparkles" class="w-4 h-4 text-champagne-300"></i>
+        </button>
+    </header>
+
+    <!-- Chapter Progress Dots (Desktop Side Nav) -->
+    <nav aria-label="Chapter Navigation" class="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3.5">
+        <a href="#hero-section" title="Invitation" class="w-2.5 h-2.5 rounded-full bg-champagne-300/35 hover:bg-champagne-300 transition"></a>
+        <a href="#story-section" title="Our Story" class="w-2.5 h-2.5 rounded-full bg-champagne-300/35 hover:bg-champagne-300 transition"></a>
+        <a href="#reasons-section" title="Reasons I Chose You" class="w-2.5 h-2.5 rounded-full bg-champagne-300/35 hover:bg-champagne-300 transition"></a>
+        <a href="#letter-section" title="Soul Letter" class="w-2.5 h-2.5 rounded-full bg-champagne-300/35 hover:bg-champagne-300 transition"></a>
+        <a href="#proposal-section" title="The Big Question" class="w-2.5 h-2.5 rounded-full bg-champagne-300/35 hover:bg-champagne-300 transition"></a>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+
+        <!-- =========================================================
+             HERO ENTRANCE: WAX-SEALED INVITATION FOR POOJITA
+        ========================================================= -->
+        <section id="hero-section" class="min-h-screen flex flex-col items-center justify-center text-center py-16">
+            <div class="animate-fade-in-up max-w-2xl mx-auto w-full">
+                <p class="uppercase tracking-[0.32em] text-xs sm:text-sm font-medium text-champagne-300/90 mb-4">
+                    A Private Letter Written In The Stars
+                </p>
+
+                <!-- Wax-Sealed Envelope Card -->
+                <div class="luxury-glass rounded-3xl p-8 sm:p-12 md:p-14 relative overflow-hidden">
+                    <!-- Subtle Gold Corner Flourishes -->
+                    <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-champagne-300/70 to-transparent mx-auto mb-6"></div>
+
+                    <p class="font-script text-3xl sm:text-4xl text-champagne-300 mb-2">
+                        From Ravitej &bull; Exclusively for
+                    </p>
+
+                    <h1 class="font-serif text-5xl sm:text-7xl font-bold gold-foil-text leading-tight mb-6">
+                        Poojita
+                    </h1>
+
+                    <p class="text-sm sm:text-base md:text-lg text-champagne-100/80 font-light leading-relaxed max-w-lg mx-auto mb-10">
+                        In a world full of fleeting moments, you are my favorite constant. Tap the wax seal below to unseal what Ravitej's heart has been wanting to tell you.
+                    </p>
+
+                    <!-- Interactive Wax Seal CTA -->
+                    <div class="flex flex-col items-center justify-center gap-4">
+                        <button id="open-heart-btn" class="wax-seal w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center text-champagne-50 cursor-pointer group" aria-label="Open My Heart">
+                            <span class="font-script text-3xl sm:text-4xl leading-none drop-shadow">R &amp; P</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-champagne-200/90 mt-1">Unseal</span>
+                        </button>
+                        <span class="text-xs text-champagne-300/75 tracking-wider uppercase">
+                            Tap to Open My Heart &amp; Music
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CHAPTER 1: "LITTLE MOMENTS & OUR STORY" TIMELINE
+        ========================================================= -->
+        <section id="story-section" class="py-20 sm:py-28 scroll-mt-6">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.28em] text-champagne-300 font-medium block mb-2">
+                    Chapter I
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-champagne-50 mb-4">
+                    Little Moments &amp; Our Story
+                </h2>
+                <p class="text-sm sm:text-base text-champagne-100/70 font-light">
+                    Every chapter with you feels like a favorite song I never want to end.
+                </p>
+            </div>
+
+            <!-- Vertical Editorial Timeline -->
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Center Gold Line -->
+                <div class="absolute left-5 sm:left-1/2 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-champagne-300/45 to-transparent sm:-translate-x-1/2"></div>
+
+                <!-- Milestone 1 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 pl-14 sm:pl-0">
+                    <div class="sm:w-[45%] sm:text-right sm:pr-8">
+                        <span class="font-script text-2xl text-champagne-300">Chapter One</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5 mb-2">
+                            The Day Everything Changed
+                        </h3>
+                        <p class="text-sm text-champagne-100/75 leading-relaxed">
+                            From the very first moment our paths crossed, there was an effortless warmth about you that made the rest of the world fade quietly into the background.
+                        </p>
+                    </div>
+                    <div class="absolute left-2.5 sm:left-1/2 w-5 h-5 rounded-full bg-roseGold-500 border-2 border-champagne-200 shadow-lg shadow-roseGold-500/50 sm:-translate-x-1/2 mt-1.5 sm:mt-0"></div>
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 pl-14 sm:pl-0">
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                    <div class="absolute left-2.5 sm:left-1/2 w-5 h-5 rounded-full bg-champagne-400 border-2 border-velvet-950 shadow-lg shadow-champagne-400/50 sm:-translate-x-1/2 mt-1.5 sm:mt-0"></div>
+                    <div class="sm:w-[45%] sm:pl-8">
+                        <span class="font-script text-2xl text-champagne-300">Chapter Two</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5 mb-2">
+                            Every Laugh &amp; Late-Night Talk
+                        </h3>
+                        <p class="text-sm text-champagne-100/75 leading-relaxed">
+                            Hours feel like minutes whenever we talk. Your laugh became my favorite sound, and your happiness quickly became my favorite priority.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between pl-14 sm:pl-0">
+                    <div class="sm:w-[45%] sm:text-right sm:pr-8">
+                        <span class="font-script text-2xl text-champagne-300">Chapter Three</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5 mb-2">
+                            Our Tomorrow Together
+                        </h3>
+                        <p class="text-sm text-champagne-100/75 leading-relaxed">
+                            I don’t just want fleeting days—I want rainy-evening coffees, spontaneous adventures, quiet Sunday mornings, and a lifetime of choosing you, Poojita.
+                        </p>
+                    </div>
+                    <div class="absolute left-2.5 sm:left-1/2 w-5 h-5 rounded-full bg-roseGold-500 border-2 border-champagne-200 shadow-lg shadow-roseGold-500/50 sm:-translate-x-1/2 mt-1.5 sm:mt-0"></div>
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CHAPTER 2: "REASONS MY HEART CHOSE YOU" (6 3D FLIP CARDS)
+        ========================================================= -->
+        <section id="reasons-section" class="py-20 sm:py-28 scroll-mt-6">
+            <div class="text-center max-w-xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.28em] text-champagne-300 font-medium block mb-2">
+                    Chapter II
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-champagne-50 mb-4">
+                    Reasons My Heart Chose You
+                </h2>
+                <p class="text-sm sm:text-base text-champagne-100/70 font-light">
+                    Tap each golden-sealed card to turn it over and read a truth I hold close.
+                </p>
+            </div>
+
+            <!-- 6 Interactive 3D Flip Cards Grid -->
+            <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Progress & Golden Seal Unlock Banner -->
+            <div class="mt-12 text-center">
+                <div id="seal-progress-pill" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full luxury-glass text-xs sm:text-sm text-champagne-200 transition-all duration-500">
+                    <i data-lucide="award" class="w-4 h-4 text-champagne-300"></i>
+                    <span id="cards-progress-text">0 of 6 golden seals unsealed</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CHAPTER 3: "A LETTER FROM MY SOUL" (TYPEWRITER LETTER)
+        ========================================================= -->
+        <section id="letter-section" class="py-20 sm:py-28 scroll-mt-6">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs uppercase tracking-[0.28em] text-champagne-300 font-medium block mb-2">
+                        Chapter III
+                    </span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-champagne-50">
+                        A Letter From My Soul
+                    </h2>
+                </div>
+
+                <!-- Warm Parchment Love Letter -->
+                <div class="parchment-card rounded-3xl p-7 sm:p-12 relative">
+                    <div class="flex items-center justify-between border-b border-champagne-400/35 pb-4 mb-6">
+                        <span class="font-script text-3xl sm:text-4xl text-roseGold-700">My Dearest Poojita,</span>
+                        <button id="typewriter-control-btn" class="px-3.5 py-1.5 rounded-full bg-roseGold-100 hover:bg-roseGold-200 text-roseGold-700 text-xs font-medium transition cursor-pointer">
+                            Read Slowly ✨
+                        </button>
+                    </div>
+
+                    <div id="soul-letter-body" class="font-serif text-lg sm:text-xl text-velvet-900 leading-relaxed space-y-4 min-h-[220px]">
+                        <!-- Filled initially with full text; animates line-by-line if "Read Slowly" is clicked -->
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-champagne-400/35 flex items-end justify-between">
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-roseGold-700/75">Forever yours,</p>
+                            <p class="font-script text-3xl text-roseGold-700 mt-1">Ravitej</p>
+                        </div>
+                        <i data-lucide="feather" class="w-6 h-6 text-champagne-500/70"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CHAPTER 4: "THE BIG QUESTION" (GRAND FINALE STAGE)
+        ========================================================= -->
+        <section id="proposal-section" class="min-h-[90vh] flex flex-col items-center justify-center py-20 scroll-mt-6 relative">
+            <!-- Warm Ambient Candlelight Aura -->
+            <div class="candle-glow absolute inset-0 pointer-events-none rounded-full blur-2xl"></div>
+
+            <div id="proposal-card" class="luxury-glass w-full max-w-2xl rounded-3xl p-8 sm:p-12 md:p-14 text-center relative overflow-visible border border-champagne-300/45">
+                <span class="text-xs uppercase tracking-[0.28em] text-champagne-300 font-medium block mb-4">
+                    Chapter IV &bull; The Finale
+                </span>
+
+                <!-- Pulsing Golden Ring & Heart Centerpiece -->
+                <div class="relative w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-2 border-champagne-300/60 animate-ping opacity-25"></div>
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-roseGold-500/30 to-champagne-400/30 border border-champagne-300/70 flex items-center justify-center shadow-lg">
+                        <i data-lucide="heart" class="w-8 h-8 text-roseGold-400 fill-roseGold-500 animate-pulse"></i>
+                    </div>
+                </div>
+
+                <p class="font-script text-3xl sm:text-4xl text-champagne-300 mb-2">
+                    Under these stars, I have one question...
+                </p>
+
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold gold-foil-text leading-tight mb-3">
+                    Poojita, will you be mine forever?
+                </h2>
+
+                <p class="font-script text-3xl sm:text-4xl text-champagne-300 mb-6">
+                    — Ravitej
+                </p>
+
+                <p class="text-sm sm:text-base text-champagne-100/80 max-w-lg mx-auto leading-relaxed mb-8 font-light">
+                    To stand beside you through every season, to cherish your smile every single day, and to build a love story worthy of your heart.
+                </p>
+
+                <!-- Warm & Endearing Plea Message when "No" is hovered/tapped -->
+                <div class="min-h-[3.5rem] mb-4 px-3 flex items-center justify-center">
+                    <p id="playful-hint" class="text-sm sm:text-base font-medium text-champagne-200 italic leading-snug transition-all duration-300 opacity-0">
+                        Are you sure? My heart only beats for you 💕
+                    </p>
+                </div>
+
+                <!-- Interactive Proposal Buttons Arena -->
+                <div id="buttons-arena" class="relative flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 min-h-[125px] sm:min-h-[90px]">
+                    <!-- Radiant Rose-Gold & Crimson Shimmer YES Button -->
+                    <button id="yes-btn" class="z-20 px-9 py-4 rounded-full bg-gradient-to-r from-roseGold-600 via-roseGold-500 to-roseGold-600 text-white font-semibold text-base sm:text-lg tracking-wide border border-champagne-200/50 animate-pulse-gold hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2.5 cursor-pointer">
+                        <span>Yes, a thousand times! 💖</span>
+                    </button>
+
+                    <!-- Warm, Endearing & Gently Gliding NO Button -->
+                    <button id="no-btn" class="z-10 px-7 py-3.5 rounded-full bg-velvet-900/85 border border-champagne-300/35 text-champagne-200 font-medium text-sm sm:text-base hover:border-champagne-300/70 shadow-md cursor-pointer select-none">
+                        No
+                    </button>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 GRAND CELEBRATION & OFFICIAL KEEPSAKE CERTIFICATE (ON "YES")
+            ========================================================= -->
+            <div id="celebration-view" class="hidden w-full max-w-2xl animate-fade-in-up">
+                <div class="luxury-glass rounded-3xl p-8 sm:p-12 text-center border-2 border-champagne-300/60 relative overflow-hidden">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-roseGold-500 to-roseGold-700 border-2 border-champagne-200 text-white mb-6 shadow-xl shadow-roseGold-500/40 animate-bounce">
+                        <i data-lucide="heart" class="w-10 h-10 fill-white"></i>
+                    </div>
+
+                    <p class="uppercase tracking-[0.28em] text-xs font-semibold text-champagne-300 mb-2">
+                        Forever Begins Today
+                    </p>
+
+                    <h2 class="font-serif text-4xl sm:text-6xl font-bold gold-foil-text mb-4">
+                        She Said Yes!
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-champagne-100/85 max-w-md mx-auto leading-relaxed mb-8 font-light">
+                        You just turned my favorite dream into reality, <strong class="font-semibold text-champagne-200">Poojita</strong>. Every tomorrow is brighter because you’re in it.
+                    </p>
+
+                    <!-- Official Love Keepsake Certificate Preview -->
+                    <div class="parchment-card rounded-2xl p-6 sm:p-8 max-w-md mx-auto mb-8 text-center relative">
+                        <div class="border border-champagne-400/50 rounded-xl p-5">
+                            <p class="text-[11px] uppercase tracking-[0.25em] text-roseGold-700 font-semibold mb-1">
+                                Official Love Keepsake Certificate
+                            </p>
+                            <p id="keepsake-date" class="text-xs text-velvet-800/70 mb-4"></p>
+
+                            <p class="font-script text-4xl text-roseGold-700 mb-2">
+                                Ravitej &amp; Poojita
+                            </p>
+
+                            <p class="font-serif italic text-base sm:text-lg text-velvet-900 leading-snug mb-3">
+                                “Two hearts, one promise, and a lifetime of choosing each other.”
+                            </p>
+
+                            <p class="text-xs italic text-roseGold-700/85 mb-3">
+                                Signed with all my heart, Ravitej
+                            </p>
+
+                            <div class="w-10 h-10 mx-auto rounded-full bg-roseGold-600 text-champagne-100 flex items-center justify-center text-xs font-serif border border-champagne-300 shadow">
+                                ♥
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Download Keepsake & Replay Controls -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <button id="download-card-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-roseGold-600 to-roseGold-500 text-white font-medium text-sm sm:text-base border border-champagne-200/40 shadow-lg hover:brightness-110 transition active:scale-95 cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Download Keepsake Card (PNG)</span>
+                        </button>
+
+                        <button id="replay-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full luxury-glass text-champagne-200 hover:text-white font-medium text-sm sm:text-base transition active:scale-95 cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Replay Celebration</span>
+                        </button>
+                    </div>
+
+                    <p id="download-status" class="mt-4 text-xs font-medium text-champagne-300 opacity-0 transition-opacity duration-300">
+                        Your high-resolution keepsake certificate has been saved! ✨
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Luxury Footer -->
+        <footer class="py-10 text-center text-xs tracking-wider text-champagne-300/50">
+            Crafted with endless love by Ravitej for Poojita &bull; Written in the Stars
+        </footer>
+    </main>
+
+    <!-- Hidden High-Resolution Canvas for PNG Keepsake Certificate -->
+    <canvas id="keepsake-generator-canvas" width="1080" height="1440" class="hidden"></canvas>
+
+    <script>
+        /**
+         * Initialize Lucide Icons
+         */
+        lucide.createIcons();
+
+        /**
+         * =========================================================
+         * 1. PURE WEB AUDIO API SYNTHESIZED MUSIC BOX & CHIMES
+         * =========================================================
+         */
+        class RomanticMusicBox {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.timer = null;
+                this.step = 0;
+                // Gentle romantic arpeggio melody in F Major / D Minor (frequencies in Hz)
+                this.notes = [
+                    349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00,
+                    293.66, 349.23, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63,
+                    349.23, 440.00, 587.33, 698.46, 659.25, 587.33, 523.25, 440.00,
+                    392.00, 493.88, 587.33, 659.25, 523.25, 440.00, 392.00, 349.23
+                ];
+            }
+
+            ensureContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playNote(freq, duration = 1.4, volume = 0.045) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const shimmerOsc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                // Subtle octave overtone for crystal music-box timbre
+                shimmerOsc.type = 'triangle';
+                shimmerOsc.frequency.setValueAtTime(freq * 2, now);
+
+                const shimmerGain = this.ctx.createGain();
+                shimmerGain.gain.setValueAtTime(volume * 0.22, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                shimmerOsc.connect(shimmerGain);
+                shimmerGain.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                shimmerOsc.start(now);
+                osc.stop(now + duration);
+                shimmerOsc.stop(now + duration);
+            }
+
+            playSparkleChime() {
+                if (!this.isPlaying) return;
+                this.ensureContext();
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+                    setTimeout(() => this.playNote(f, 0.9, 0.035), idx * 75);
+                });
+            }
+
+            playCelebrationChord() {
+                if (!this.isPlaying) return;
+                this.ensureContext();
+                [349.23, 440.00, 523.25, 659.25, 880.00].forEach((f, idx) => {
+                    setTimeout(() => this.playNote(f, 2.2, 0.055), idx * 110);
+                });
+            }
+
+            start() {
+                this.ensureContext();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+                this.timer = setInterval(() => {
+                    const freq = this.notes[this.step % this.notes.length];
+                    this.playNote(freq, 1.5, 0.042);
+                    this.step++;
+                }, 620);
+            }
+
+            stop() {
+                this.isPlaying = false;
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+            }
+
+            toggle() {
+                if (this.isPlaying) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
+                return this.isPlaying;
+            }
+        }
+
+        const musicBox = new RomanticMusicBox();
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const musicLabel = document.getElementById('music-label');
+
+        function updateMusicUI(playing) {
+            musicIcon.setAttribute('data-lucide', playing ? 'volume-2' : 'volume-x');
+            musicLabel.textContent = playing ? 'Melody On' : 'Play Melody';
+            lucide.createIcons();
+        }
+
+        musicToggleBtn.addEventListener('click', () => {
+            const playing = musicBox.toggle();
+            updateMusicUI(playing);
+        });
+
+        /**
+         * =========================================================
+         * 2. INTERACTIVE BOKEH, STARLIGHT & ROSE PETALS CANVAS
+         * =========================================================
+         */
+        const ambientCanvas = document.getElementById('ambient-canvas');
+        const ctx = ambientCanvas.getContext('2d');
+        let ambientActive = true;
+        let pointer = { x: -999, y: -999 };
+
+        function resizeAmbientCanvas() {
+            ambientCanvas.width = window.innerWidth;
+            ambientCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeAmbientCanvas);
+        resizeAmbientCanvas();
+
+        window.addEventListener('mousemove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+        });
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                pointer.x = e.touches[0].clientX;
+                pointer.y = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        class LuxuryParticle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * ambientCanvas.width;
+                this.y = initial ? Math.random() * ambientCanvas.height : -30;
+                const roll = Math.random();
+                this.kind = roll < 0.25 ? 'bokeh' : (roll < 0.65 ? 'petal' : 'sparkle');
+
+                if (this.kind === 'bokeh') {
+                    this.size = Math.random() * 24 + 14;
+                    this.speedY = Math.random() * 0.25 + 0.1;
+                    this.opacity = Math.random() * 0.12 + 0.04;
+                    this.color = Math.random() > 0.5 ? '#cfa364' : '#e14b5a';
+                } else if (this.kind === 'petal') {
+                    this.size = Math.random() * 7 + 5;
+                    this.speedY = Math.random() * 0.65 + 0.35;
+                    this.opacity = Math.random() * 0.45 + 0.2;
+                    const petalPalette = ['#f5827b', '#e14b5a', '#ffb3ad', '#c82d44'];
+                    this.color = petalPalette[Math.floor(Math.random() * petalPalette.length)];
+                } else {
+                    this.size = Math.random() * 2.2 + 1;
+                    this.speedY = Math.random() * 0.3 + 0.12;
+                    this.opacity = Math.random() * 0.6 + 0.25;
+                    this.color = '#eedec2';
+                }
+
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+                this.phase = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.phase += 0.02;
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.phase) * 0.25;
+                this.rotation += this.rotationSpeed;
+
+                // Subtle gentle drift away from cursor/touch
+                const dx = this.x - pointer.x;
+                const dy = this.y - pointer.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 110 && dist > 0) {
+                    this.x += (dx / dist) * 0.9;
+                    this.y += (dy / dist) * 0.9;
+                }
+
+                if (this.y > ambientCanvas.height + 40) {
+                    this.reset(false);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+
+                if (this.kind === 'bokeh') {
+                    const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, this.size);
+                    grad.addColorStop(0, this.color);
+                    grad.addColorStop(1, 'transparent');
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.kind === 'petal') {
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size * 0.8, this.size * 0.42, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.globalAlpha = this.opacity * (0.6 + 0.4 * Math.sin(this.phase * 2));
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        const totalParticles = window.innerWidth < 640 ? 34 : 58;
+        const particles = Array.from({ length: totalParticles }, () => new LuxuryParticle());
+
+        function animateAmbient() {
+            ctx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+            if (ambientActive) {
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+            }
+            requestAnimationFrame(animateAmbient);
+        }
+        animateAmbient();
+
+        document.getElementById('toggle-ambient-btn').addEventListener('click', () => {
+            ambientActive = !ambientActive;
+        });
+
+        /**
+         * =========================================================
+         * 3. HERO WAX SEAL INTERACTION
+         * =========================================================
+         */
+        document.getElementById('open-heart-btn').addEventListener('click', () => {
+            // Start soft music-box melody on explicit user gesture
+            if (!musicBox.isPlaying) {
+                musicBox.start();
+                updateMusicUI(true);
+            }
+            musicBox.playSparkleChime();
+            document.getElementById('story-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        /**
+         * =========================================================
+         * 4. CHAPTER 2: 6 INTERACTIVE 3D FLIP / WAX-SEAL CARDS
+         * =========================================================
+         */
+        const reasonsData = [
+            {
+                id: 1,
+                icon: 'sun',
+                num: 'I',
+                title: 'Your Radiant Smile',
+                note: 'One genuine smile from you can turn even my heaviest day into pure sunlight.'
+            },
+            {
+                id: 2,
+                icon: 'heart',
+                num: 'II',
+                title: 'Your Gentle Soul',
+                note: 'The kindness and grace you show to the world makes me fall deeper in admiration every single day.'
+            },
+            {
+                id: 3,
+                icon: 'sparkles',
+                num: 'III',
+                title: 'Magic in the Ordinary',
+                note: 'Even the simplest walk or quiet conversation feels extraordinary whenever you are by my side.'
+            },
+            {
+                id: 4,
+                icon: 'music',
+                num: 'IV',
+                title: 'The Sound of Your Laugh',
+                note: 'Your laughter is my favorite melody—effortless, contagious, and endlessly comforting.'
+            },
+            {
+                id: 5,
+                icon: 'compass',
+                num: 'V',
+                title: 'How You Inspire Me',
+                note: 'Being with you makes me want to be the best, truest version of myself in everything I do.'
+            },
+            {
+                id: 6,
+                icon: 'infinity',
+                num: 'VI',
+                title: 'My Safe Haven',
+                note: 'In a noisy, rushing world, your presence feels like coming home to peace.'
+            }
+        ];
+
+        const cardsGrid = document.getElementById('cards-grid');
+        const progressText = document.getElementById('cards-progress-text');
+        const progressPill = document.getElementById('seal-progress-pill');
+        const unsealedSet = new Set();
+
+        reasonsData.forEach(item => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flip-card perspective-1000 cursor-pointer select-none';
+            wrapper.setAttribute('role', 'button');
+            wrapper.setAttribute('tabindex', '0');
+            wrapper.setAttribute('aria-label', `Unseal reason ${item.num}: ${item.title}`);
+
+            wrapper.innerHTML = `
+                <div class="flip-inner">
+                    <!-- Front Face (Golden Seal) -->
+                    <div class="flip-face luxury-glass p-6 flex flex-col items-center justify-center text-center border border-champagne-300/35 hover:border-champagne-300/75 transition">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-roseGold-600 to-roseGold-700 border border-champagne-200/70 flex items-center justify-center text-champagne-100 font-serif text-lg font-semibold shadow-md mb-4">
+                            ${item.num}
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-champagne-50 mb-2">
+                            ${item.title}
+                        </h3>
+                        <span class="text-xs uppercase tracking-[0.2em] text-champagne-300/80 mt-2 flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tap to Unseal
+                        </span>
+                    </div>
+
+                    <!-- Back Face (Poetic Note) -->
+                    <div class="flip-face flip-back parchment-card p-6 flex flex-col items-center justify-center text-center">
+                        <i data-lucide="${item.icon}" class="w-5 h-5 text-roseGold-600 mb-3"></i>
+                        <h4 class="font-serif text-xl font-bold text-roseGold-700 mb-2">
+                            ${item.title}
+                        </h4>
+                        <p class="text-sm text-velvet-900/90 leading-relaxed">
+                            “${item.note}”
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            const handleFlip = () => {
+                const nowFlipped = wrapper.classList.toggle('is-flipped');
+                if (nowFlipped) {
+                    musicBox.playSparkleChime();
+                    unsealedSet.add(item.id);
+                }
+
+                if (unsealedSet.size === reasonsData.length) {
+                    progressText.textContent = 'Golden Seal Unlocked! Every reason leads to you, Poojita ✨';
+                    progressPill.classList.add('border-champagne-300', 'bg-roseGold-600/25', 'text-white');
+                } else {
+                    progressText.textContent = `${unsealedSet.size} of ${reasonsData.length} golden seals unsealed`;
+                }
+            };
+
+            wrapper.addEventListener('click', handleFlip);
+            wrapper.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleFlip();
+                }
+            });
+
+            cardsGrid.appendChild(wrapper);
+        });
+
+        lucide.createIcons();
+
+        /**
+         * =========================================================
+         * 5. CHAPTER 3: SOUL LETTER WITH OPTIONAL TYPEWRITER MODE
+         * =========================================================
+         */
+        const letterParagraphs = [
+            "Before you, I never truly understood how one person could quietly become the best part of every single day.",
+            "You have a way of making life feel softer, brighter, and infinitely more meaningful—just by being effortlessly yourself. Whether we are sharing endless laughter or peaceful silence, every moment with you is one I want to hold onto.",
+            "Poojita, you are my favorite thought every morning and my sweetest wish every night."
+        ];
+
+        const letterBodyEl = document.getElementById('soul-letter-body');
+        const typewriterBtn = document.getElementById('typewriter-control-btn');
+        let typewriterInterval = null;
+
+        function renderFullLetter() {
+            if (typewriterInterval) clearInterval(typewriterInterval);
+            letterBodyEl.innerHTML = letterParagraphs.map(p => `<p>${p}</p>`).join('');
+        }
+
+        function startTypewriterLetter() {
+            if (typewriterInterval) clearInterval(typewriterInterval);
+            letterBodyEl.innerHTML = '';
+            const fullText = letterParagraphs.join('\n\n');
+            let idx = 0;
+
+            typewriterBtn.textContent = 'Show Full Letter';
+            typewriterInterval = setInterval(() => {
+                idx++;
+                const slice = fullText.slice(0, idx);
+                letterBodyEl.innerHTML = slice
+                    .split('\n\n')
+                    .map(p => `<p>${p}</p>`)
+                    .join('');
+
+                if (idx >= fullText.length) {
+                    clearInterval(typewriterInterval);
+                    typewriterInterval = null;
+                    typewriterBtn.textContent = 'Replay Typewriter ✨';
+                }
+            }, 26);
+        }
+
+        // Render full letter immediately so it's always readable, with interactive typewriter replay
+        renderFullLetter();
+
+        typewriterBtn.addEventListener('click', () => {
+            if (typewriterInterval) {
+                renderFullLetter();
+                typewriterBtn.textContent = 'Read Slowly ✨';
+            } else {
+                startTypewriterLetter();
+            }
+        });
+
+        /**
+         * =========================================================
+         * 6. CHAPTER 4: WARM, ENDEARING "NO" BUTTON & GRAND FINALE
+         * =========================================================
+         */
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const playfulHint = document.getElementById('playful-hint');
+        const proposalCard = document.getElementById('proposal-card');
+
+        const romanticPleas = [
+            "Are you sure? My heart only beats for you 💕",
+            "Every star led me to you, Poojita ✨",
+            "I'll bring you chocolates and endless smiles—reconsider? 🌹",
+            "Even if you tap No, I'll still adore you endlessly... try Yes? 🥺💖",
+            "My heart already belongs to you, Poojita 💫",
+            "That button is just shy—the glowing one holds all my love for you 🌸"
+        ];
+
+        const gentleNoTexts = [
+            "No",
+            "Are you sure? 💕",
+            "Reconsider? 🌹",
+            "Still yours ✨",
+            "Try Yes? 🥺💖",
+            "Almost Yes 🌸"
+        ];
+
+        let dodgeCount = 0;
+
+        function handleEndearingDodge(e) {
+            if (e) e.preventDefault();
+
+            playfulHint.style.opacity = '0';
+            setTimeout(() => {
+                playfulHint.textContent = romanticPleas[dodgeCount % romanticPleas.length];
+                playfulHint.style.opacity = '1';
+            }, 90);
+
+            dodgeCount++;
+            noBtn.textContent = gentleNoTexts[dodgeCount % gentleNoTexts.length];
+
+            // Gently grow the Yes button's warm radiance
+            const yesScale = Math.min(1 + dodgeCount * 0.04, 1.22);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Keep No button readable and smoothly gliding inside safe card bounds
+            const noScale = Math.max(1 - dodgeCount * 0.03, 0.84);
+            const cardRect = proposalCard.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const maxOffsetX = Math.min(130, Math.max(45, (cardRect.width - btnRect.width) / 2.6));
+            const maxOffsetY = 58;
+
+            let offsetX = (Math.random() * 2 - 1) * maxOffsetX;
+            let offsetY = (Math.random() * 2 - 1) * maxOffsetY;
+
+            if (Math.abs(offsetX) < 42) offsetX = offsetX >= 0 ? 50 : -50;
+            if (Math.abs(offsetY) < 22) offsetY = offsetY >= 0 ? 28 : -28;
+
+            noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${noScale})`;
+        }
+
+        noBtn.addEventListener('mouseenter', handleEndearingDodge);
+        noBtn.addEventListener('touchstart', handleEndearingDodge, { passive: false });
+        noBtn.addEventListener('click', handleEndearingDodge);
+
+        /**
+         * =========================================================
+         * 7. CELEBRATION FIREWORKS & HIGH-RES PNG KEEPSAKE CERTIFICATE
+         * =========================================================
+         */
+        const celebrationView = document.getElementById('celebration-view');
+        const keepsakeDateEl = document.getElementById('keepsake-date');
+
+        const formattedDate = new Date().toLocaleDateString('en-US', {
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric'
+        });
+        keepsakeDateEl.textContent = `Forever Begins • ${formattedDate}`;
+
+        function launchGrandFireworks() {
+            const end = Date.now() + 4200;
+            const palette = ['#e14b5a', '#f5827b', '#cfa364', '#eedec2', '#ffffff'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 6,
+                    angle: 60,
+                    spread: 70,
+                    origin: { x: 0, y: 0.68 },
+                    colors: palette
+                });
+                confetti({
+                    particleCount: 6,
+                    angle: 120,
+                    spread: 70,
+                    origin: { x: 1, y: 0.68 },
+                    colors: palette
+                });
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            confetti({
+                particleCount: 110,
+                spread: 100,
+                origin: { y: 0.58 },
+                colors: palette
+            });
+        }
+
+        yesBtn.addEventListener('click', () => {
+            proposalCard.classList.add('hidden');
+            celebrationView.classList.remove('hidden');
+
+            musicBox.playCelebrationChord();
+            launchGrandFireworks();
+
+            celebrationView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // High-Resolution Luxury Keepsake PNG Generator
+        document.getElementById('download-card-btn').addEventListener('click', () => {
+            try {
+                const canvas = document.getElementById('keepsake-generator-canvas');
+                const c = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+
+                // Deep Velvet Rose & Burgundy Luxury Backdrop
+                const bgGrad = c.createLinearGradient(0, 0, w, h);
+                bgGrad.addColorStop(0, '#381121');
+                bgGrad.addColorStop(0.5, '#240b15');
+                bgGrad.addColorStop(1, '#16070d');
+                c.fillStyle = bgGrad;
+                c.fillRect(0, 0, w, h);
+
+                // Warm Parchment Inner Certificate Panel
+                c.fillStyle = '#fdfbf7';
+                c.fillRect(85, 85, w - 170, h - 170);
+
+                // Double Gold-Foil Decorative Frame
+                c.strokeStyle = '#cfa364';
+                c.lineWidth = 4;
+                c.strokeRect(110, 110, w - 220, h - 220);
+
+                c.strokeStyle = '#dfc191';
+                c.lineWidth = 1.5;
+                c.strokeRect(128, 128, w - 256, h - 256);
+
+                // Header Label
+                c.fillStyle = '#a31d33';
+                c.font = '600 24px "Plus Jakarta Sans", sans-serif';
+                c.textAlign = 'center';
+                c.fillText('OFFICIAL LOVE KEEPSAKE CERTIFICATE', w / 2, 235);
+
+                // Wax Seal Emblem
+                c.fillStyle = '#c82d44';
+                c.beginPath();
+                c.arc(w / 2, 360, 52, 0, Math.PI * 2);
+                c.fill();
+                c.strokeStyle = '#cfa364';
+                c.lineWidth = 3;
+                c.stroke();
+
+                c.fillStyle = '#fdfbf7';
+                c.font = '44px Georgia, serif';
+                c.fillText('♥', w / 2, 376);
+
+                // Headline
+                c.fillStyle = '#240b15';
+                c.font = 'italic 700 104px "Cormorant Garamond", Georgia, serif';
+                c.fillText('She Said Yes!', w / 2, 545);
+
+                // Couple Title
+                c.fillStyle = '#a31d33';
+                c.font = '600 64px "Cormorant Garamond", Georgia, serif';
+                c.fillText('Ravitej & Poojita', w / 2, 665);
+
+                // Divider Line
+                c.strokeStyle = '#cfa364';
+                c.lineWidth = 2;
+                c.beginPath();
+                c.moveTo(w / 2 - 140, 725);
+                c.lineTo(w / 2 + 140, 725);
+                c.stroke();
+
+                // Love Vow Text
+                c.fillStyle = '#381121';
+                c.font = 'italic 36px "Cormorant Garamond", Georgia, serif';
+                c.fillText('“Two hearts, one promise, and a lifetime', w / 2, 825);
+                c.fillText('of choosing each other every single day.”', w / 2, 880);
+
+                // Personal Signature
+                c.fillStyle = '#a31d33';
+                c.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
+                c.fillText('Signed with all my heart, Ravitej', w / 2, 985);
+
+                // Date & Forever Stamp
+                c.fillStyle = '#a31d33';
+                c.font = '600 26px "Plus Jakarta Sans", sans-serif';
+                c.fillText(`FOREVER BEGINS • ${formattedDate.toUpperCase()}`, w / 2, 1140);
+
+                c.fillStyle = '#8c6239';
+                c.font = '400 22px "Plus Jakarta Sans", sans-serif';
+                c.fillText('From Ravitej to Poojita • Written in the Stars', w / 2, 1195);
+
+                // Download PNG
+                const link = document.createElement('a');
+                link.download = 'Ravitej-and-Poojita-Love-Keepsake.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                const statusEl = document.getElementById('download-status');
+                statusEl.classList.remove('opacity-0');
+                setTimeout(() => statusEl.classList.add('opacity-0'), 4500);
+            } catch (err) {
+                console.error('Error generating keepsake PNG:', err);
+            }
+        });
+
+        // Replay Celebration
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            dodgeCount = 0;
+            noBtn.textContent = 'No';
+            noBtn.style.transform = 'translate(0px, 0px) scale(1)';
+            yesBtn.style.transform = 'scale(1)';
+            playfulHint.style.opacity = '0';
+
+            celebrationView.classList.add('hidden');
+            proposalCard.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
